@@ -1,12 +1,12 @@
 # Secrets Hub Offline Decryptor
 
-This repository holds one web page, `index.html`. It opens a Secrets Hub backup file when Secrets Hub itself can't be reached.
+This repository holds one web page, `index.html`. It opens two kinds of file: a Secrets Hub backup file, for when Secrets Hub itself can't be reached, and a client handoff file, for when someone has sent you one.
 
-- **It works on your device.** You choose a backup file and enter the Master Passphrase or the RecoveryKey. The backup is decrypted right there, in the browser.
+- **It works on your device.** You choose a file and enter what opens it. A backup opens with the Master Passphrase or the RecoveryKey. A client handoff file opens with its one-time handoff passphrase. Either one is decrypted right there, in the browser.
 - **It makes no network requests.** The page's own security policy (its Content-Security-Policy) tells the browser to block them.
 - **It exists for iPhone and iPad.** Safari there only allows the decryption features on a real `https://` page, so opening a saved copy of the file isn't enough. GitHub Pages provides that address without depending on Cloudflare.
 
-> **This repository is public.** It contains no backups, passphrases, keys or other secrets. Never add any.
+> **This repository is public.** It contains no backups, handoff files, passphrases, keys or other secrets. Never add any.
 
 `index.html` is an exact copy of `tools/offline-decrypt.html` in `InsideInference/secrets-hub`. Never edit it here. Changes are made there and then copied over.
 
@@ -23,12 +23,12 @@ A SHA-256 digest is a fingerprint of a file: if one character changes, the finge
 2. The long code it prints must be exactly:
 
    ```text
-   e6b9c2a85e3f37d21fd716107f4ae8a49fe5040e1affe05a67bd28f31b5b749a
+   de5d9da147bbef0bcb90ebb762ee3d6de245a1eb2f43892421f6c37fb589e611
    ```
 
 3. Open `tools/offline-decrypt.sha256` in `InsideInference/secrets-hub` and confirm it shows the same code. The file name beside it there is `offline-decrypt.html`, which is expected. Only the code has to match.
 
-If the codes differ, don't enter your Master Passphrase or RecoveryKey in the page.
+If the codes differ, don't enter your Master Passphrase, RecoveryKey or handoff passphrase in the page.
 
 ## Turn on GitHub Pages
 
